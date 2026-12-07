@@ -60,7 +60,8 @@ Every book built by `scripts/build_book.py` starts from a single UTF-8 JSON file
 }
 ```
 
-- Logical single-page design canvas is **`470px × 610px`**.
+- Logical single-page design canvas is **`470px × 610px`** (the standalone shell automatically scales each page proportionally via `--book-scale` to fill desktop/iPad viewports crisply without reflowing layouts).
+- **Back Cover signature**: Keep back covers clean and publication-ready (warm takeaway or story recap) with a single subtle credit line `<div class="book-made-by">Made by kids-flipbook-maker Skills</div>` instead of technical developer notes.
 - `density`: `"hard"` for `pages[0]` (front cover) and `pages[N-1]` (back cover); `"soft"` for all interior pages.
 - `className`:
   - Front cover MUST include `is-cover` + style cover class (`page-papercut-cover` / `page-sketch-cover` / `page-atlas-cover`).

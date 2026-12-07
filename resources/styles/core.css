@@ -70,8 +70,8 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 10px 22px;
+  gap: 12px;
+  padding: 7px 18px;
   background: var(--surface-bar);
   border-bottom: 1px solid var(--surface-border);
   backdrop-filter: blur(10px);
@@ -189,18 +189,18 @@ body[data-theme="atlas"] .seg-btn.is-active {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px 20px;
+  padding: 10px 14px;
   position: relative;
   overflow: hidden;
 }
 
 .book-stage-wrap {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1480px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   position: relative;
 }
 
@@ -209,7 +209,7 @@ body[data-theme="atlas"] .seg-btn.is-active {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 580px;
+  min-height: 520px;
   position: relative;
 }
 
@@ -257,8 +257,8 @@ body[data-theme="atlas"] .side-nav-btn:hover:not(:disabled) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 24px;
+  gap: 12px;
+  padding: 7px 20px;
   background: var(--surface-bar);
   border-top: 1px solid var(--surface-border);
   backdrop-filter: blur(10px);
@@ -398,13 +398,38 @@ body[data-theme="atlas"] .flipbook-host {
 }
 
 .book-page {
-  width: 470px;
-  height: 610px;
+  width: 100%;
+  height: 100%;
   position: relative;
   overflow: hidden;
   user-select: none;
   background-color: #FAF6EE;
   box-shadow: inset 0 0 0 1px rgba(45, 35, 22, 0.08);
+}
+
+/* Crisp vector-resolution page scaler: authors always design at 470x610, scaled to fill viewport */
+.page-scaler {
+  width: 470px;
+  height: 610px;
+  position: relative;
+  zoom: var(--book-scale, 1);
+}
+
+@supports not (zoom: 1.1) {
+  .page-scaler {
+    transform: scale(var(--book-scale, 1));
+    transform-origin: top left;
+  }
+}
+
+.book-made-by {
+  margin-top: auto;
+  padding-top: 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.62;
+  font-family: var(--font-sans);
 }
 
 .book-page.--left::after,
@@ -505,13 +530,12 @@ body[data-theme="atlas"] .flipbook-host {
 /* CSS 3D Hardcover Engine */
 .hard3d-book-wrap {
   position: relative;
-  width: min(940px, 94vw);
-  aspect-ratio: 940 / 610;
-  max-height: calc(100dvh - 175px);
+  width: calc(940px * var(--book-scale, 1));
+  height: calc(610px * var(--book-scale, 1));
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 2400px;
+  perspective: 2600px;
 }
 
 .hard3d-book {
@@ -711,6 +735,11 @@ rt {
     break-after: page;
     box-shadow: none !important;
     border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .print-export-container .page-scaler {
+    zoom: 1 !important;
+    transform: none !important;
   }
 
   .print-export-container .book-page:last-child {
